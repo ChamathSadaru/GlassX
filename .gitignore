@@ -1,0 +1,14 @@
+# Dependencies
+node_modules/
+
+# Next.js
+.next/
+out/
+
+# Local npm release staging folder
+npm-package/
+
+# Misc
+.DS_Store
+*.log
+.env*.local
