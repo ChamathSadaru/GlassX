@@ -1,0 +1,153 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *, [data-theme="dark"], [data-theme="dark"] *));
+
+:root {
+  --gx-fg: #0e1320;
+  --gx-fg-muted: rgba(14, 19, 32, 0.68);
+  --gx-fg-subtle: rgba(14, 19, 32, 0.46);
+  --gx-surface-tint: 255 255 255;
+  --gx-tint-alpha: 0.24;
+  --gx-rim-top: rgba(255, 255, 255, 0.88);
+  --gx-rim-bottom: rgba(255, 255, 255, 0.26);
+  --gx-rim-side: rgba(255, 255, 255, 0.36);
+  --gx-inner-shadow: rgba(15, 23, 42, 0.08);
+  --gx-drop-shadow: rgba(15, 23, 42, 0.16);
+  --gx-border: rgba(255, 255, 255, 0.48);
+  --gx-accent: #007aff;
+  --gx-accent-fg: #ffffff;
+  --gx-accent-glow: rgba(0, 122, 255, 0.38);
+  --gx-danger: #ff3b30;
+  --gx-danger-fg: #ffffff;
+  --gx-control-bg: rgba(15, 23, 42, 0.16);
+  --gx-control-border: rgba(255, 255, 255, 0.35);
+  --gx-control-thumb: #ffffff;
+}
+
+.dark,
+[data-theme="dark"] {
+  --gx-fg: #f8fafc;
+  --gx-fg-muted: rgba(248, 250, 252, 0.72);
+  --gx-fg-subtle: rgba(248, 250, 252, 0.5);
+  --gx-surface-tint: 18 24 40;
+  --gx-tint-alpha: 0.32;
+  --gx-rim-top: rgba(255, 255, 255, 0.42);
+  --gx-rim-bottom: rgba(255, 255, 255, 0.08);
+  --gx-rim-side: rgba(255, 255, 255, 0.16);
+  --gx-inner-shadow: rgba(0, 0, 0, 0.32);
+  --gx-drop-shadow: rgba(0, 0, 0, 0.45);
+  --gx-border: rgba(255, 255, 255, 0.2);
+  --gx-accent: #3898ff;
+  --gx-accent-fg: #ffffff;
+  --gx-accent-glow: rgba(56, 152, 255, 0.42);
+  --gx-danger: #ff453a;
+  --gx-danger-fg: #ffffff;
+  --gx-control-bg: rgba(255, 255, 255, 0.2);
+  --gx-control-border: rgba(255, 255, 255, 0.22);
+  --gx-control-thumb: #f8fafc;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Smooth glass specular layer driven by CSS vars */
+.gx-specular {
+  background: radial-gradient(
+    260px circle at var(--gx-mx, 50%) var(--gx-my, 0%),
+    rgba(255, 255, 255, var(--gx-spec-strength, 0.34)),
+    rgba(255, 255, 255, 0.08) 38%,
+    transparent 70%
+  );
+}
+
+/* Subtle top glass reflection arc */
+.gx-sheen {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.36) 0%,
+    rgba(255, 255, 255, 0.08) 32%,
+    rgba(255, 255, 255, 0) 64%,
+    rgba(255, 255, 255, 0.08) 100%
+  );
+}
+
+.dark .gx-sheen {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.2) 0%,
+    rgba(255, 255, 255, 0.04) 30%,
+    rgba(255, 255, 255, 0) 65%,
+    rgba(255, 255, 255, 0.05) 100%
+  );
+}
+
+/* Custom sleek range input for optics sliders */
+input[type="range"].gx-range {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type="range"].gx-range::-webkit-slider-runnable-track {
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.24);
+}
+
+.dark input[type="range"].gx-range::-webkit-slider-runnable-track {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+input[type="range"].gx-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  margin-top: -6.5px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow:
+    0 2px 8px rgba(0, 0, 0, 0.24),
+    inset 0 1px 1px rgba(255, 255, 255, 0.9);
+  transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+input[type="range"].gx-range::-webkit-slider-thumb:hover {
+  transform: scale(1.14);
+}
+
+/* Reduced motion & transparency safety */
+@media (prefers-reduced-transparency: reduce) {
+  .gx-surface-root {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+}
+
+/* Subtle animated ambient backdrop orbs */
+@keyframes gx-float-slow {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(32px, -24px, 0) scale(1.06); }
+}
+
+@keyframes gx-float-alt {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(-28px, 26px, 0) scale(1.08); }
+}
+
+.gx-orb-a {
+  animation: gx-float-slow 16s ease-in-out infinite;
+}
+
+.gx-orb-b {
+  animation: gx-float-alt 20s ease-in-out infinite;
+}
